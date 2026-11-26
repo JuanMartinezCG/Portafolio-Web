@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" role="img" aria-label="Panel de operaciones de BasNet 2.0">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1830"/><stop offset="1" stop-color="#060c18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="30%" cy="0%" r="75%">
+      <stop offset="0" stop-color="#2f6bf0" stop-opacity=".34"/><stop offset="1" stop-color="#2f6bf0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#1d3357" stroke-width="1" opacity=".35"/>
+    </pattern>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#2f6bf0"/><stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000" flood-opacity=".5"/>
+    </filter>
+    <clipPath id="win"><rect x="64" y="54" width="672" height="342" rx="16"/></clipPath>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#glow)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+
+  <g filter="url(#shadow)">
+    <rect x="64" y="54" width="672" height="342" rx="16" fill="#0c1728" stroke="#22395f"/>
+    <g clip-path="url(#win)">
+      <path d="M80 54h640a16 16 0 0 1 16 16v24H64V70a16 16 0 0 1 16-16z" fill="#0f1d33"/>
+      <circle cx="86" cy="74" r="4" fill="#ff5f57"/>
+      <circle cx="100" cy="74" r="4" fill="#febc2e"/>
+      <circle cx="114" cy="74" r="4" fill="#28c840"/>
+      <rect x="150" y="63" width="262" height="22" rx="11" fill="#0a1424" stroke="#1e3456"/>
+      <text x="163" y="78" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#7f95bb">basnet.app/panel</text>
+      <rect x="64" y="94" width="132" height="302" fill="#0a1424"/>
+      <rect x="76" y="108" width="26" height="26" rx="8" fill="#2f6bf0"/>
+      <text x="89" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+      <text x="112" y="125" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#e8eefc">BasNet</text>
+      <rect x="76" y="150" width="108" height="26" rx="8" fill="#1a3566"/>
+      <circle cx="88" cy="163" r="3" fill="#6ea8ff"/>
+      <text x="98" y="167" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#cfe0ff">Panel</text>
+      <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#8ea3c8">
+        <circle cx="88" cy="191" r="3" fill="#3b5175"/><text x="98" y="195">Pesajes</text>
+        <circle cx="88" cy="219" r="3" fill="#3b5175"/><text x="98" y="223">Tickets</text>
+        <circle cx="88" cy="247" r="3" fill="#3b5175"/><text x="98" y="251">Reportes</text>
+        <circle cx="88" cy="275" r="3" fill="#3b5175"/><text x="98" y="279">Usuarios</text>
+        <circle cx="88" cy="303" r="3" fill="#3b5175"/><text x="98" y="307">Auditoría</text>
+      </g>
+      <rect x="76" y="352" width="108" height="28" rx="8" fill="#101e36" stroke="#1e3456"/>
+      <circle cx="90" cy="366" r="7" fill="#2f6bf0"/>
+      <text x="102" y="370" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" fill="#a9bcdd">Admin</text>
+
+      <text x="212" y="126" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#e8eefc">Panel de operaciones</text>
+      <text x="212" y="143" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" fill="#7f95bb">Resumen del día · Planta principal</text>
+      <circle cx="700" cy="132" r="5" fill="#34d399"/>
+      <text x="690" y="136" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" fill="#7f95bb" text-anchor="end">En línea</text>
+
+      <g>
+        <rect x="212" y="158" width="150" height="62" rx="10" fill="#101e36" stroke="#20375c"/>
+        <text x="226" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" fill="#7f95bb">Pesajes hoy</text>
+        <text x="226" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e8eefc">1.248</text>
+        <text x="282" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" fill="#34d399">+12%</text>
+        <rect x="376" y="158" width="150" height="62" rx="10" fill="#101e36" stroke="#20375c"/>
+        <text x="390" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" fill="#7f95bb">Tickets abiertos</text>
+        <text x="390" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e8eefc">37</text>
+        <rect x="540" y="158" width="164" height="62" rx="10" fill="#101e36" stroke="#20375c"/>
+        <text x="554" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" fill="#7f95bb">Pendientes de sync</text>
+        <text x="554" y="202" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#e8eefc">6</text>
+        <circle cx="682" cy="196" r="7" fill="#f59e0b" opacity=".25"/>
+        <circle cx="682" cy="196" r="3" fill="#f59e0b"/>
+      </g>
+
+      <rect x="212" y="232" width="320" height="148" rx="10" fill="#101e36" stroke="#20375c"/>
+      <text x="226" y="252" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#cfe0ff">Pesajes por hora</text>
+      <g>
+        <rect x="230" y="316" width="22" height="42" rx="5" fill="url(#bar)" opacity=".55"/>
+        <rect x="266" y="300" width="22" height="58" rx="5" fill="url(#bar)" opacity=".65"/>
+        <rect x="302" y="308" width="22" height="50" rx="5" fill="url(#bar)" opacity=".55"/>
+        <rect x="338" y="282" width="22" height="76" rx="5" fill="url(#bar)" opacity=".75"/>
+        <rect x="374" y="294" width="22" height="64" rx="5" fill="url(#bar)" opacity=".65"/>
+        <rect x="410" y="266" width="22" height="92" rx="5" fill="url(#bar)"/>
+        <rect x="446" y="286" width="22" height="72" rx="5" fill="url(#bar)" opacity=".8"/>
+        <rect x="482" y="304" width="22" height="54" rx="5" fill="url(#bar)" opacity=".6"/>
+      </g>
+      <path d="M230 326h274" stroke="#1e3456" stroke-width="1"/>
+      <text x="230" y="366" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" fill="#5f7598">07:00</text>
+      <text x="338" y="366" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" fill="#5f7598">11:00</text>
+      <text x="446" y="366" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="8" fill="#5f7598">15:00</text>
+
+      <rect x="544" y="232" width="192" height="148" rx="10" fill="#101e36" stroke="#20375c"/>
+      <text x="558" y="252" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="10" font-weight="600" fill="#cfe0ff">Estado del sistema</text>
+      <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="9" fill="#8ea3c8">
+        <text x="558" y="276">Sincronización</text><text x="722" y="276" text-anchor="end" fill="#34d399">OK</text>
+        <rect x="558" y="282" width="164" height="5" rx="3" fill="#1b2c4a"/><rect x="558" y="282" width="150" height="5" rx="3" fill="#34d399"/>
+        <text x="558" y="308">API REST</text><text x="722" y="308" text-anchor="end" fill="#34d399">200</text>
+        <rect x="558" y="314" width="164" height="5" rx="3" fill="#1b2c4a"/><rect x="558" y="314" width="164" height="5" rx="3" fill="#2f6bf0"/>
+        <text x="558" y="340">Base de datos</text><text x="722" y="340" text-anchor="end" fill="#34d399">OK</text>
+        <rect x="558" y="346" width="164" height="5" rx="3" fill="#1b2c4a"/><rect x="558" y="346" width="140" height="5" rx="3" fill="#22d3ee"/>
+        <text x="558" y="372">Cola de sync</text><text x="722" y="372" text-anchor="end" fill="#f59e0b">6</text>
+      </g>
+    </g>
+  </g>
+</svg>
