@@ -1,0 +1,165 @@
+{
+  "nav": [
+    { "href": "#inicio", "label": { "es": "Inicio", "en": "Home" } },
+    { "href": "#stack", "label": { "es": "Stack", "en": "Stack" } },
+    { "href": "#proyectos", "label": { "es": "Proyectos", "en": "Projects" } },
+    { "href": "#experiencia", "label": { "es": "Experiencia", "en": "Experience" } },
+    { "href": "#formacion", "label": { "es": "Formación", "en": "Education" } },
+    { "href": "#contacto", "label": { "es": "Contacto", "en": "Contact" } },
+    { "href": "#sobre-mi", "label": { "es": "Sobre mí", "en": "About" } }
+  ],
+  "sections": {
+    "about": {
+      "eyebrow": { "es": "06 · Sobre mí", "en": "06 · About" },
+      "title": {
+        "es": "Software claro para operaciones reales.",
+        "en": "Clear software for real operations."
+      },
+      "lead": {
+        "es": "Trabajo donde el software se encuentra con la operación diaria: pesaje, registros, reportes y sistemas que no pueden dejar de funcionar.",
+        "en": "I work where software meets daily operations: weighing, records, reports and systems that cannot stop running."
+      }
+    },
+    "stack": {
+      "eyebrow": { "es": "01 · Tecnologías", "en": "01 · Technologies" },
+      "title": {
+        "es": "Herramientas con las que trabajo.",
+        "en": "Tools I work with."
+      },
+      "lead": {
+        "es": "Trabajo con backend, frontend, datos e integraciones. Elijo las herramientas según el problema, no al revés.",
+        "en": "I work across backend, frontend, data and integrations. I choose the tools based on the problem, not the other way around."
+      }
+    },
+    "projects": {
+      "eyebrow": { "es": "02 · Proyectos", "en": "02 · Projects" },
+      "title": {
+        "es": "Trabajos Destacados",
+        "en": "Featured Projects"
+      },
+      "lead": {
+        "es": "Algunos de los sistemas que he construido o mantenido. Varios son privados: puedo contar el detalle en una conversación.",
+        "en": "Some of the systems I have built or maintained. Several are private: I can walk you through the details in a conversation."
+      }
+    },
+    "experience": {
+      "eyebrow": { "es": "03 · Experiencia", "en": "03 · Experience" },
+      "title": {
+        "es": "Dónde he construido.",
+        "en": "Where I have built."
+      },
+      "lead": {
+        "es": "Experiencia profesional en desarrollo de software, modernización de sistemas y soporte tecnológico.",
+        "en": "Professional experience in software development, system modernization and technology support."
+      }
+    },
+    "education": {
+      "eyebrow": { "es": "04 · Formación", "en": "04 · Education" },
+      "title": {
+        "es": "Base académica y aprendizaje continuo.",
+        "en": "Academic foundation and continuous learning."
+      },
+      "lead": {
+        "es": "Ingeniería de Sistemas complementada con formación en desarrollo de software, bases de datos y cloud.",
+        "en": "Systems Engineering complemented by training in software development, databases and cloud."
+      }
+    },
+    "contact": {
+      "eyebrow": { "es": "05 · Contacto", "en": "05 · Contact" }
+    }
+  },
+  "actions": {
+    "viewCv": { "es": "Ver CV", "en": "View CV" },
+    "downloadCv": { "es": "Descargar PDF", "en": "Download PDF" },
+    "openPdf": { "es": "Abrir en nueva pestaña", "en": "Open in new tab" },
+    "contactMe": { "es": "Contáctame", "en": "Contact me" },
+    "email": { "es": "Correo", "en": "Email" },
+    "copyEmail": { "es": "Copiar correo", "en": "Copy email" },
+    "copiedEmail": { "es": "Correo copiado", "en": "Email copied" },
+    "details": { "es": "Detalles", "en": "Details" },
+    "viewSite": { "es": "Ver sitio", "en": "View site" },
+    "code": { "es": "GitHub", "en": "GitHub" },
+    "goToProject": { "es": "Ir al proyecto", "en": "Go to project" },
+    "projectUnavailable": {
+      "es": "El enlace de este proyecto estará disponible próximamente.",
+      "en": "This project link will be available soon."
+    },
+    "whatsapp": { "es": "WhatsApp", "en": "WhatsApp" },
+    "copyFailed": { "es": "No se pudo copiar. Correo:", "en": "Couldn't copy. Email:" },
+    "close": { "es": "Cerrar", "en": "Close" },
+    "backToTop": { "es": "Volver arriba", "en": "Back to top" },
+    "exploreGithub": { "es": "Más repositorios en GitHub", "en": "More repositories on GitHub" }
+  },
+  "status": {
+    "private": { "es": "Privado", "en": "Private" },
+    "live": { "es": "En producción", "en": "Live" },
+    "delivered": { "es": "Entregado", "en": "Delivered" },
+    "open": { "es": "Código abierto", "en": "Open source" }
+  },
+  "form": {
+    "title": { "es": "Escríbeme", "en": "Write to me" },
+    "name": { "es": "Nombre", "en": "Name" },
+    "email": { "es": "Correo", "en": "Email" },
+    "message": { "es": "Mensaje", "en": "Message" },
+    "send": { "es": "Enviar mensaje", "en": "Send message" },
+    "sending": { "es": "Enviando…", "en": "Sending…" },
+    "success": {
+      "es": "Mensaje enviado. Gracias por escribir; te responderé pronto.",
+      "en": "Message sent. Thanks for reaching out; I'll reply soon."
+    },
+    "error": {
+      "es": "No se pudo enviar. Intenta de nuevo o escríbeme por WhatsApp.",
+      "en": "Couldn't send. Try again or message me on WhatsApp."
+    },
+    "invalid": {
+      "es": "Completa tu nombre, un correo válido y un mensaje.",
+      "en": "Please fill in your name, a valid email and a message."
+    },
+    "note": {
+      "es": "Respondo normalmente en uno o dos días.",
+      "en": "I usually reply within one or two days."
+    },
+    "privacy": {
+      "es": "Tu nombre, correo y mensaje llegan a mi bandeja mediante FormSubmit; solo los uso para responderte.",
+      "en": "Your name, email and message reach my inbox through FormSubmit; I only use them to reply to you."
+    }
+  },
+  "whatsappText": {
+    "es": "Hola Juan Camilo, vi tu portafolio y me gustaría hablar contigo.",
+    "en": "Hi Juan Camilo, I saw your portfolio and would like to get in touch."
+  },
+  "modal": {
+    "cv": { "es": "Hoja de vida", "en": "Résumé" },
+    "year": { "es": "Año", "en": "Year" },
+    "highlights": { "es": "Aspectos destacados", "en": "Highlights" },
+    "stack": { "es": "Stack", "en": "Stack" },
+    "links": { "es": "Enlaces", "en": "Links" },
+    "noPreview": {
+      "es": "Si el PDF no se muestra en tu navegador, usa los botones para descargarlo o abrirlo en otra pestaña.",
+      "en": "If the PDF doesn't display in your browser, use the buttons to download it or open it in a new tab."
+    }
+  },
+  "footer": {
+    "builtWith": {
+      "es": "Diseñado y construido con HTML, CSS y JavaScript.",
+      "en": "Designed and built with HTML, CSS and JavaScript."
+    },
+    "deployed": {
+      "es": "Desplegado en Vercel",
+      "en": "Deployed on Vercel"
+    },
+    "rights": {
+      "es": "Todos los derechos reservados.",
+      "en": "All rights reserved."
+    }
+  },
+  "a11y": {
+    "skip": { "es": "Saltar al contenido", "en": "Skip to content" },
+    "themeDark": { "es": "Cambiar a tema claro", "en": "Switch to light theme" },
+    "themeLight": { "es": "Cambiar a tema oscuro", "en": "Switch to dark theme" },
+    "langToEn": { "es": "Cambiar idioma a inglés", "en": "Switch language to English" },
+    "langToEs": { "es": "Cambiar idioma a español", "en": "Switch language to Spanish" },
+    "mainNav": { "es": "Navegación principal", "en": "Main navigation" },
+    "socialNav": { "es": "Enlaces sociales", "en": "Social links" }
+  }
+}

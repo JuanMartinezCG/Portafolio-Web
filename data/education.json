@@ -1,0 +1,29 @@
+{
+  "degrees": [
+    {
+      "institution": "Universidad del Magdalena",
+      "mark": "UM",
+      "title": { "es": "Ingeniería de Sistemas", "en": "Systems Engineering" },
+      "period": { "es": "2019 — 2025", "en": "2019 — 2025" },
+      "location": { "es": "Santa Marta, Colombia", "en": "Santa Marta, Colombia" },
+      "description": {
+        "es": "Pregrado en Ingeniería de Sistemas.",
+        "en": "Bachelor's degree in Systems Engineering."
+      },
+      "tags": ["Bases de datos", "Arquitectura de software", "Desarrollo web"]
+    }
+  ],
+  "complementary": [
+    {
+      "institution": "Oracle Next Education (ONE)",
+      "mark": "ONE",
+      "title": { "es": "Formación complementaria", "en": "Complementary training" },
+      "period": { "es": "Formación online", "en": "Online training" },
+      "description": {
+        "es": "Backend, programación orientada a objetos, bases de datos relacionales, Java, Spring Boot, APIs REST, persistencia, fundamentos de cloud y buenas prácticas de desarrollo.",
+        "en": "Backend, object-oriented programming, relational databases, Java, Spring Boot, REST APIs, persistence, cloud fundamentals and development best practices."
+      },
+      "tags": ["Java", "Spring Boot", "APIs REST", "Cloud"]
+    }
+  ]
+}

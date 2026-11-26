@@ -1,0 +1,92 @@
+[
+  {
+    "company": "BASCOSTA I+D+I",
+    "role": { "es": "Desarrollador de Software", "en": "Software Developer" },
+    "period": { "es": "Feb. 2026 — Actualidad", "en": "Feb 2026 — Present" },
+    "location": { "es": "Santa Marta, Colombia", "en": "Santa Marta, Colombia" },
+    "current": true,
+    "summary": {
+      "es": "Desarrollo, mantenimiento y modernización de aplicaciones empresariales con Python, Django y PostgreSQL, trabajando sobre sistemas legacy y versiones estables en producción.",
+      "en": "Development, maintenance and modernization of enterprise applications with Python, Django and PostgreSQL, working on legacy systems and stable production versions."
+    },
+    "bullets": [
+      {
+        "es": "Análisis técnico de ~15 sistemas/proyectos, identificando mejoras en estructura, rendimiento, mantenibilidad y evolución.",
+        "en": "Technical analysis of ~15 systems/projects, identifying improvements in structure, performance, maintainability and evolution."
+      },
+      {
+        "es": "Refactorización por capas (modelos, vistas, servicios, formularios, utilidades y frontend) aplicando SOLID.",
+        "en": "Layered refactoring (models, views, services, forms, utilities and frontend) applying SOLID."
+      },
+      {
+        "es": "APIs REST, autenticación JWT e integración de servicios externos con procesamiento de JSON.",
+        "en": "REST APIs, JWT authentication and external service integration with JSON processing."
+      },
+      {
+        "es": "Optimización de consultas ORM: funcionalidades de ~20 s a 2–3 s y consultas de ~10 s a cerca de 1 s.",
+        "en": "ORM query optimization: features from ~20 s to 2–3 s and queries from ~10 s to about 1 s."
+      },
+      {
+        "es": "Sincronización bidireccional local/web para escenarios offline-first y procesamiento por bloques.",
+        "en": "Bidirectional local/web sync for offline-first scenarios and block processing."
+      },
+      {
+        "es": "Integración con Microsoft Graph / OneDrive, Azure Blob Storage, equipos de pesaje, cámaras y Raspberry Pi.",
+        "en": "Integration with Microsoft Graph / OneDrive, Azure Blob Storage, weighing equipment, cameras and Raspberry Pi."
+      }
+    ],
+    "tags": ["Python", "Django", "PostgreSQL", "REST", "JWT", "Azure", "Raspberry Pi"]
+  },
+  {
+    "company": "Centro de Investigación y Desarrollo de Sistemas (CIDS)",
+    "role": { "es": "Practicante de Ingeniería de Sistemas", "en": "Systems Engineering Intern" },
+    "period": { "es": "Mar. 2025 — Nov. 2025", "en": "Mar 2025 — Nov 2025" },
+    "location": { "es": "Santa Marta, Colombia", "en": "Santa Marta, Colombia" },
+    "current": false,
+    "summary": {
+      "es": "Desarrollo backend de un sistema institucional para apoyar procesos de acreditación de programas de ingeniería bajo criterios ABET.",
+      "en": "Backend development of an institutional system to support engineering program accreditation processes under ABET criteria."
+    },
+    "bullets": [
+      {
+        "es": "Diseño de base de datos PostgreSQL y APIs REST con C# y ASP.NET Core, documentadas con Swagger/OpenAPI.",
+        "en": "PostgreSQL database design and REST APIs with C# and ASP.NET Core, documented with Swagger/OpenAPI."
+      },
+      {
+        "es": "Autenticación y autorización con JWT, manejo de roles y validación de solicitudes.",
+        "en": "JWT authentication and authorization, role management and request validation."
+      },
+      {
+        "es": "Clean Architecture y CQRS con MediatR, además de FluentValidation y AutoMapper.",
+        "en": "Clean Architecture and CQRS with MediatR, plus FluentValidation and AutoMapper."
+      },
+      {
+        "es": "Corrección de incidentes, documentación técnica y trabajo con Git mediante ramas y Pull Requests.",
+        "en": "Incident resolution, technical documentation and Git work through branches and Pull Requests."
+      }
+    ],
+    "tags": ["C#", "ASP.NET Core", "PostgreSQL", "CQRS", "Clean Architecture", "JWT"]
+  },
+  {
+    "company": "CF Logistic SAS",
+    "role": { "es": "Asistente Administrativo y Soporte Tecnológico", "en": "Administrative Assistant and Technology Support" },
+    "period": { "es": "Experiencia previa", "en": "Previous experience" },
+    "location": { "es": "Santa Marta, Colombia", "en": "Santa Marta, Colombia" },
+    "current": false,
+    "summary": {
+      "es": "Apoyo en procesos administrativos y tecnológicos de la empresa.",
+      "en": "Support for the company's administrative and technology processes."
+    },
+    "bullets": [
+      {
+        "es": "Desarrollo de la landing page de la empresa.",
+        "en": "Development of the company landing page."
+      },
+      {
+        "es": "Script en Python para automatizar la generación de documentos personalizados a partir de datos en Excel.",
+        "en": "Python script to automate the generation of personalized documents from Excel data."
+      }
+    ],
+    "tags": ["Python", "Automatización", "HTML", "Excel"]
+  }
+]

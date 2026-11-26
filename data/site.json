@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "description": {
+      "es": "Ingeniero de Sistemas y desarrollador de software full stack en Santa Marta, Colombia. Aplicaciones web, APIs, bases de datos e interfaces modernas.",
+      "en": "Systems Engineer and full-stack software developer based in Santa Marta, Colombia. Web applications, APIs, databases and modern interfaces."
+    },
+    "themeColorDark": "#070c18",
+    "themeColorLight": "#f6f8fc"
+  },
+  "profile": {
+    "firstName": "Juan Camilo",
+    "lastName": "Martínez González",
+    "fullName": "Juan Camilo Martínez González",
+    "initials": "JCM",
+    "role": {
+      "es": "Ingeniero de Sistemas",
+      "en": "Systems Engineer"
+    },
+    "headline": {
+      "es": "Software Engineer · Full Stack",
+      "en": "Software Engineer · Full Stack"
+    },
+    "location": {
+      "es": "Santa Marta, Colombia",
+      "en": "Santa Marta, Colombia"
+    },
+    "email": "juan.martinez.dev@outlook.com",
+    "whatsapp": "573005022406",
+    "cv": "assets/cv/Juan-Camilo-Martinez-Gonzalez-CV.pdf",
+    "availability": {
+      "es": "Abierto a nuevas oportunidades",
+      "en": "Open to new opportunities"
+    },
+    "links": {
+      "github": "https://github.com/JuanMartinezCG",
+      "linkedin": "https://www.linkedin.com/in/juan-camilo-/"
+    }
+  },
+  "hero": {
+    "greeting": {
+      "es": "Hola, soy",
+      "en": "Hi, I'm"
+    },
+    "description": {
+      "es": "Desarrollador de software full stack. Construyo aplicaciones web de punta a punta —desde el modelo de datos y las APIs hasta la interfaz— y modernizo sistemas que ya están en producción.",
+      "en": "Full-stack software developer. I build end-to-end web applications —from data models and APIs to the interface— and modernize systems already running in production."
+    }
+  },
+  "about": {
+    "paragraphs": [
+      {
+        "es": "Soy Ingeniero de Sistemas con experiencia profesional en desarrollo de software y modernización de sistemas empresariales. Trabajo en aplicaciones web de punta a punta: modelo de datos, APIs e interfaz.",
+        "en": "I'm a Systems Engineer with professional experience in software development and enterprise system modernization. I work on end-to-end web applications: data modeling, APIs and interface."
+      },
+      {
+        "es": "Me gusta entender el problema completo y elegir la herramienta adecuada para cada parte. Disfruto especialmente los sistemas legacy: analizar cómo funcionan, separar responsabilidades y dejarlos más mantenibles sin romper la operación.",
+        "en": "I like understanding the whole problem and choosing the right tool for each part. I especially enjoy legacy systems: analyzing how they work, separating responsibilities and making them more maintainable without breaking operations."
+      }
+    ],
+    "focus": [
+      {
+        "icon": "layers",
+        "title": {
+          "es": "Desarrollo de punta a punta",
+          "en": "End-to-end development"
+        },
+        "text": {
+          "es": "Backend, frontend y datos conectados: APIs, interfaces y modelo de datos según el problema.",
+          "en": "Backend, frontend and data connected: APIs, interfaces and data modeling based on the problem."
+        }
+      },
+      {
+        "icon": "code",
+        "title": {
+          "es": "Modernización legacy",
+          "en": "Legacy modernization"
+        },
+        "text": {
+          "es": "Refactorización por capas, SOLID y arquitectura modular sobre sistemas en producción.",
+          "en": "Layered refactoring, SOLID and modular architecture on production systems."
+        }
+      },
+      {
+        "icon": "sync",
+        "title": {
+          "es": "Integración y offline-first",
+          "en": "Integration and offline-first"
+        },
+        "text": {
+          "es": "Sincronización local ↔ web, WebSockets, dispositivos y servicios externos.",
+          "en": "Local ↔ web sync, WebSockets, devices and external services."
+        }
+      }
+    ],
+    "achievementsTitle": {
+      "es": "Logros destacados",
+      "en": "Key achievements"
+    },
+    "achievements": [
+      {
+        "icon": "layers",
+        "title": {
+          "es": "Arquitectura y diseño de sistemas",
+          "en": "Architecture & system design"
+        },
+        "items": [
+          {
+            "es": "Diseñé e implementé una arquitectura de sincronización entre dos proyectos que permite operar online y offline.",
+            "en": "Designed and built a sync architecture between two projects that works both online and offline."
+          },
+          {
+            "es": "Sincronización bidireccional entre bases locales SQLite y servidores centrales PostgreSQL, con UUID para evitar registros duplicados.",
+            "en": "Two-way sync between local SQLite databases and central PostgreSQL servers, using UUIDs to prevent duplicate records."
+          },
+          {
+            "es": "Analicé cerca de 15 proyectos existentes para entender su arquitectura y detectar oportunidades de mejora.",
+            "en": "Analyzed around 15 existing projects to understand their architecture and spot improvement opportunities."
+          },
+          {
+            "es": "Participé en la modernización y refactorización de unos 10 proyectos legacy, separando responsabilidades.",
+            "en": "Took part in modernizing and refactoring about 10 legacy projects, separating responsibilities."
+          },
+          {
+            "es": "Apliqué Clean Architecture, SOLID y Clean Code con estructuras modulares (servicios, vistas, consultas y modelos).",
+            "en": "Applied Clean Architecture, SOLID and Clean Code with modular structures (services, views, queries and models)."
+          },
+          {
+            "es": "Integré aplicaciones independientes sin duplicar su lógica de negocio ni sus fuentes de información.",
+            "en": "Integrated independent applications without duplicating their business logic or data sources."
+          }
+        ]
+      },
+      {
+        "icon": "code",
+        "title": {
+          "es": "Backend y APIs",
+          "en": "Backend & APIs"
+        },
+        "items": [
+          {
+            "es": "Diseñé y desarrollé APIs REST para comunicar e integrar diferentes aplicaciones.",
+            "en": "Designed and built REST APIs to connect and integrate different applications."
+          },
+          {
+            "es": "Autenticación y autorización con JWT: usuarios, roles y permisos.",
+            "en": "JWT authentication and authorization: users, roles and permissions."
+          },
+          {
+            "es": "Recuperación de cuentas y restablecimiento de contraseñas con códigos de verificación de seis dígitos.",
+            "en": "Account recovery and password reset with six-digit verification codes."
+          },
+          {
+            "es": "CRUD completos con validaciones, serializadores y manejo de respuestas HTTP.",
+            "en": "Full CRUD operations with validation, serializers and HTTP response handling."
+          },
+          {
+            "es": "Diseño de bases de datos relacionales: tablas, relaciones, migraciones e índices.",
+            "en": "Relational database design: tables, relationships, migrations and indexes."
+          },
+          {
+            "es": "En el CIDS (U. del Magdalena): backend en ASP.NET Core y C# con CQRS + MediatR, FluentValidation, AutoMapper y Swagger para un sistema de acreditación institucional.",
+            "en": "At CIDS (Universidad del Magdalena): ASP.NET Core and C# backend with CQRS + MediatR, FluentValidation, AutoMapper and Swagger for an institutional accreditation system."
+          }
+        ]
+      },
+      {
+        "icon": "spark",
+        "title": {
+          "es": "Optimización y rendimiento",
+          "en": "Optimization & performance"
+        },
+        "items": [
+          {
+            "es": "Reduje el tiempo de carga de vistas de ~20 segundos a 2–3 segundos.",
+            "en": "Cut view load times from ~20 seconds to 2–3 seconds."
+          },
+          {
+            "es": "Optimicé consultas que tardaban ~10 segundos hasta ejecutarse en cerca de 1 segundo.",
+            "en": "Optimized queries that took ~10 seconds down to about 1 second."
+          },
+          {
+            "es": "Mejoré la paginación, el filtrado dinámico y la recuperación de grandes volúmenes de registros.",
+            "en": "Improved pagination, dynamic filtering and retrieval of large record sets."
+          },
+          {
+            "es": "Identifiqué cuellos de botella en sistemas existentes y desarrollé soluciones para eliminarlos.",
+            "en": "Identified bottlenecks in existing systems and built solutions to remove them."
+          }
+        ]
+      },
+      {
+        "icon": "sync",
+        "title": {
+          "es": "Integraciones y dispositivos",
+          "en": "Integrations & devices"
+        },
+        "items": [
+          {
+            "es": "Integré Microsoft Graph, OneDrive y Azure Blob Storage para cargar, descargar y consultar documentos.",
+            "en": "Integrated Microsoft Graph, OneDrive and Azure Blob Storage to upload, download and query documents."
+          },
+          {
+            "es": "Notificaciones por SMTP, envío de correos por Outlook (Microsoft) y APIs de mensajería SMS.",
+            "en": "Notifications via SMTP, Outlook (Microsoft) email delivery and SMS messaging APIs."
+          },
+          {
+            "es": "Integración con básculas industriales mediante comunicación serial RS-232.",
+            "en": "Integration with industrial scales over RS-232 serial communication."
+          },
+          {
+            "es": "Soluciones con Raspberry Pi y WebSockets para comunicar dispositivos y aplicaciones.",
+            "en": "Raspberry Pi and WebSocket solutions connecting devices and applications."
+          },
+          {
+            "es": "Captura y consulta de información proveniente de cámaras.",
+            "en": "Capture and retrieval of camera data."
+          },
+          {
+            "es": "Continuidad operativa de las aplicaciones incluso sin conexión a Internet.",
+            "en": "Kept applications running even without an Internet connection."
+          }
+        ]
+      },
+      {
+        "icon": "briefcase",
+        "title": {
+          "es": "Sistemas empresariales e industriales",
+          "en": "Enterprise & industrial systems"
+        },
+        "items": [
+          {
+            "es": "Evolución y mantenimiento de BASCOSTANet, sistema empresarial con el que los clientes gestionan procesos de básculas y pesaje.",
+            "en": "Evolved and maintained BASCOSTANet, an enterprise system clients use to manage scale and weighing processes."
+          },
+          {
+            "es": "Mejoras en BasNet 1.0, el sistema de seguimiento de servicios de básculas.",
+            "en": "Improvements to BasNet 1.0, the scale service tracking system."
+          },
+          {
+            "es": "Módulos de consulta, creación, actualización y detalle de registros, y mejor lectura y almacenamiento de datos de pesaje.",
+            "en": "Query, create, update and detail modules, plus better reading and storage of weighing data."
+          },
+          {
+            "es": "Administración de información de diferentes organizaciones y usuarios.",
+            "en": "Management of data for multiple organizations and users."
+          },
+          {
+            "es": "Mejoras sobre sistemas en producción sin interrumpir la operación de los clientes, extendiendo la vida útil de sistemas heredados.",
+            "en": "Improved production systems without disrupting clients, extending the life of legacy systems."
+          }
+        ]
+      },
+      {
+        "icon": "database",
+        "title": {
+          "es": "Automatización y herramientas",
+          "en": "Automation & tooling"
+        },
+        "items": [
+          {
+            "es": "Scripts en Python para automatizar tareas administrativas y el procesamiento de documentos.",
+            "en": "Python scripts to automate administrative tasks and document processing."
+          },
+          {
+            "es": "Generación y manipulación automática de documentos Word y Excel.",
+            "en": "Automated generation and editing of Word and Excel documents."
+          },
+          {
+            "es": "Entornos de desarrollo y despliegue con Docker.",
+            "en": "Development and deployment environments with Docker."
+          },
+          {
+            "es": "Trabajo colaborativo con Git, Bitbucket y Azure DevOps: control de versiones y revisión de código.",
+            "en": "Team collaboration with Git, Bitbucket and Azure DevOps: version control and code review."
+          },
+          {
+            "es": "Interfaces web con Vue.js, JavaScript, HTML5 y CSS3 que consumen APIs REST mediante JSON.",
+            "en": "Web interfaces with Vue.js, JavaScript, HTML5 and CSS3 consuming REST APIs over JSON."
+          }
+        ]
+      }
+    ]
+  },
+  "stats": [
+    {
+      "value": "15+",
+      "label": {
+        "es": "proyectos analizados",
+        "en": "projects analyzed"
+      },
+      "detail": {
+        "es": "arquitectura y oportunidades de mejora",
+        "en": "architecture and improvement opportunities"
+      }
+    },
+    {
+      "value": "~10",
+      "label": {
+        "es": "proyectos legacy modernizados",
+        "en": "legacy projects modernized"
+      },
+      "detail": {
+        "es": "refactorización y separación de responsabilidades",
+        "en": "refactoring and separation of concerns"
+      }
+    },
+    {
+      "value": "20s → 2–3s",
+      "label": {
+        "es": "tiempo de carga de vistas",
+        "en": "view load time"
+      },
+      "detail": {
+        "es": "optimización de consultas",
+        "en": "query optimization"
+      }
+    },
+    {
+      "value": "10s → 1s",
+      "label": {
+        "es": "tiempo de consultas",
+        "en": "query time"
+      },
+      "detail": {
+        "es": "SQL y ORM optimizados",
+        "en": "optimized SQL and ORM"
+      }
+    }
+  ],
+  "contact": {
+    "title": {
+      "es": "¿Construimos algo juntos?",
+      "en": "Shall we build something together?"
+    },
+    "text": {
+      "es": "Estoy abierto a oportunidades profesionales, colaboraciones y proyectos de desarrollo web y software. Escríbeme y conversamos.",
+      "en": "I'm open to professional opportunities, collaborations and web/software development projects. Write to me and let's talk."
+    }
+  }
+}

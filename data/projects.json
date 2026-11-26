@@ -1,0 +1,330 @@
+[
+  {
+    "title": "BasNet 2.0",
+    "kind": {
+      "es": "Sistema web empresarial",
+      "en": "Enterprise web system"
+    },
+    "summary": {
+      "es": "Plataforma para gestionar operaciones de pesaje: tickets, registros, reportes, auditoría y permisos por módulo.",
+      "en": "Platform to manage weighing operations: tickets, records, reports, auditing and module-level permissions."
+    },
+    "description": {
+      "es": "Sistema web empresarial full stack para centralizar la operación de básculas y pesaje. El backend está organizado por capas (Views, Services, Selectors y Models) e incluye autenticación JWT, auditoría y permisos por módulo; el frontend en Vue 3 consume las APIs REST y adapta la navegación según el rol del usuario.",
+      "en": "Full-stack enterprise web system that centralizes scale and weighing operations. The backend is organized in layers (Views, Services, Selectors and Models) and includes JWT authentication, auditing and module-level permissions; the Vue 3 frontend consumes the REST APIs and adapts navigation to the user role."
+    },
+    "highlights": [
+      {
+        "es": "Backend en Django + DRF con separación de responsabilidades y servicios reutilizables.",
+        "en": "Django + DRF backend with separated responsibilities and reusable services."
+      },
+      {
+        "es": "Autenticación con SimpleJWT, auditoría, roles, módulos y permisos.",
+        "en": "SimpleJWT authentication, auditing, roles, modules and permissions."
+      },
+      {
+        "es": "Frontend Vue 3 + Vite integrado con APIs REST y control de acceso.",
+        "en": "Vue 3 + Vite frontend integrated with REST APIs and access control."
+      },
+      {
+        "es": "Optimización de consultas ORM: respuestas de ~20 s a 2–3 s.",
+        "en": "ORM query optimization: responses from ~20 s down to 2–3 s."
+      }
+    ],
+    "tags": [
+      "Django",
+      "DRF",
+      "PostgreSQL",
+      "Vue 3",
+      "Vite",
+      "JWT"
+    ],
+    "cover": "assets/img/projects/basnet.svg",
+    "year": "2026",
+    "status": "private",
+    "links": {
+      "live": "",
+      "repo": ""
+    }
+  },
+  {
+    "title": "Sincronización offline-first",
+    "kind": {
+      "es": "Servicio de integración",
+      "en": "Integration service"
+    },
+    "summary": {
+      "es": "Servicio de sincronización bidireccional entre la operación local y la plataforma web.",
+      "en": "Bidirectional synchronization service between local operations and the web platform."
+    },
+    "description": {
+      "es": "Mecanismo que sincroniza pesajes entre el sistema local y el sistema web, resolviendo duplicados con identificadores únicos, estados de sincronización y procesamiento por bloques. Se integra con Microsoft Graph / OneDrive y Azure Blob Storage.",
+      "en": "Mechanism that syncs weighing records between the local system and the web system, resolving duplicates with unique identifiers, sync states and block processing. It integrates with Microsoft Graph / OneDrive and Azure Blob Storage."
+    },
+    "highlights": [
+      {
+        "es": "Sincronización bidireccional con estados y reintentos controlados.",
+        "en": "Bidirectional sync with states and controlled retries."
+      },
+      {
+        "es": "Procesamiento por bloques para volúmenes grandes de registros.",
+        "en": "Block processing for large record volumes."
+      },
+      {
+        "es": "Integración con Microsoft Graph / OneDrive y Azure Blob Storage.",
+        "en": "Integration with Microsoft Graph / OneDrive and Azure Blob Storage."
+      }
+    ],
+    "tags": [
+      "Python",
+      "REST API",
+      "Microsoft Graph",
+      "Azure",
+      "Offline-first"
+    ],
+    "cover": "assets/img/projects/sincronizacion.svg",
+    "year": "2026",
+    "status": "private",
+    "links": {
+      "live": "",
+      "repo": ""
+    }
+  },
+  {
+    "title": {
+      "es": "Sistema de acreditación ABET",
+      "en": "ABET accreditation system"
+    },
+    "kind": {
+      "es": "Sistema institucional · CIDS",
+      "en": "Institutional system · CIDS"
+    },
+    "summary": {
+      "es": "Backend de un sistema de la Universidad del Magdalena para apoyar la acreditación de programas de ingeniería bajo criterios ABET.",
+      "en": "Backend for a Universidad del Magdalena system that supports engineering program accreditation under ABET criteria."
+    },
+    "description": {
+      "es": "Durante mis prácticas en el Centro de Investigación y Desarrollo de Sistemas (CIDS) de la Universidad del Magdalena participé en el desarrollo backend de un sistema institucional para apoyar los procesos de acreditación de programas de ingeniería bajo criterios ABET. Diseñé la base de datos en PostgreSQL y desarrollé APIs REST con C# y ASP.NET Core, organizadas con CQRS y documentadas con Swagger/OpenAPI.",
+      "en": "During my internship at the Systems Research and Development Center (CIDS) of Universidad del Magdalena, I worked on the backend of an institutional system that supports engineering program accreditation under ABET criteria. I designed the PostgreSQL database and built REST APIs with C# and ASP.NET Core, organized with CQRS and documented with Swagger/OpenAPI."
+    },
+    "highlights": [
+      {
+        "es": "Diseño de la base de datos en PostgreSQL.",
+        "en": "PostgreSQL database design."
+      },
+      {
+        "es": "APIs REST con C# y ASP.NET Core, documentadas y probadas con Swagger/OpenAPI.",
+        "en": "REST APIs with C# and ASP.NET Core, documented and tested with Swagger/OpenAPI."
+      },
+      {
+        "es": "Autenticación y autorización con JWT, manejo de roles y validación de solicitudes.",
+        "en": "JWT authentication and authorization, role management and request validation."
+      },
+      {
+        "es": "Lógica de negocio organizada con CQRS + MediatR, FluentValidation y AutoMapper.",
+        "en": "Business logic organized with CQRS + MediatR, FluentValidation and AutoMapper."
+      },
+      {
+        "es": "Trabajo en equipo con Git y Azure DevOps: control de versiones y revisión de código.",
+        "en": "Teamwork with Git and Azure DevOps: version control and code review."
+      }
+    ],
+    "tags": [
+      "C#",
+      "ASP.NET Core",
+      "PostgreSQL",
+      "CQRS",
+      "JWT",
+      "Swagger"
+    ],
+    "cover": "assets/img/projects/abet.svg",
+    "year": "2025",
+    "status": "private",
+    "links": {
+      "live": "",
+      "repo": ""
+    }
+  },
+  {
+    "title": "Rentar Victoria",
+    "kind": {
+      "es": "Sitio web corporativo",
+      "en": "Corporate website"
+    },
+    "summary": {
+      "es": "Sitio para una empresa de transporte especial y turismo en el Magdalena: servicios, flota y cotización.",
+      "en": "Website for a special transport and tourism company in Magdalena, Colombia: services, fleet and quotes."
+    },
+    "description": {
+      "es": "Sitio web publicado en dominio propio para Rentar Victoria, empresa de transporte especial privado y turismo con más de 10 años de experiencia. Presenta los servicios (turístico, empresarial y especial), la flota de vehículos con su capacidad y un flujo de cotización, con diseño adaptable a móviles.",
+      "en": "Website published on its own domain for Rentar Victoria, a private special transport and tourism company with over 10 years of experience. It presents the services (tourism, corporate and special), the vehicle fleet with capacities and a quote flow, with a mobile-friendly design."
+    },
+    "highlights": [
+      {
+        "es": "Diseño, desarrollo y publicación en el dominio rentarvictoria.com.",
+        "en": "Design, development and publishing on the rentarvictoria.com domain."
+      },
+      {
+        "es": "Secciones de servicios, flota y cotización pensadas para convertir visitas en clientes.",
+        "en": "Services, fleet and quote sections built to turn visits into customers."
+      },
+      {
+        "es": "Diseño responsive con HTML5, CSS3 y JavaScript sin frameworks.",
+        "en": "Responsive design with HTML5, CSS3 and framework-free JavaScript."
+      }
+    ],
+    "tags": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "Responsive"
+    ],
+    "cover": "assets/img/projects/renta-victoria.jpg",
+    "year": "2026",
+    "status": "live",
+    "links": {
+      "live": "https://rentarvictoria.com/",
+      "repo": "https://github.com/JuanMartinezCG/Renta-Victoria"
+    }
+  },
+  {
+    "title": "CF Logistic SAS",
+    "kind": {
+      "es": "Sitio web corporativo",
+      "en": "Corporate website"
+    },
+    "summary": {
+      "es": "Sitio para una empresa de soluciones logísticas integrales: servicios, galería de operación y contacto.",
+      "en": "Website for an integrated logistics company: services, operations gallery and contact."
+    },
+    "description": {
+      "es": "Sitio corporativo para CF Logistic SAS, empresa especializada en soluciones logísticas integrales. Presenta sus servicios (transporte, administración de inventarios, distribución, gestión de la cadena de suministro y centro de distribución), una galería de la operación y canales de contacto, incluido un botón directo a WhatsApp. Publicado con GitHub Pages.",
+      "en": "Corporate website for CF Logistic SAS, a company specialized in integrated logistics. It presents its services (transport, inventory management, distribution, supply chain management and distribution center), an operations gallery and contact channels, including a direct WhatsApp button. Published with GitHub Pages."
+    },
+    "highlights": [
+      {
+        "es": "Catálogo de servicios logísticos y galería de la operación.",
+        "en": "Logistics services catalog and operations gallery."
+      },
+      {
+        "es": "Botón flotante de WhatsApp para contacto inmediato.",
+        "en": "Floating WhatsApp button for instant contact."
+      },
+      {
+        "es": "Diseño responsive y despliegue en GitHub Pages.",
+        "en": "Responsive design and deployment on GitHub Pages."
+      }
+    ],
+    "tags": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "GitHub Pages"
+    ],
+    "cover": "assets/img/projects/cf-logistic.jpg",
+    "year": "2025",
+    "status": "live",
+    "links": {
+      "live": "https://juanmartinezcg.github.io/CF-Logistic-SAS--2/",
+      "repo": "https://github.com/JuanMartinezCG/CF-Logistic-SAS--2"
+    }
+  },
+  {
+    "title": "Importador de backups para Django",
+    "kind": {
+      "es": "Herramienta de línea de comandos",
+      "en": "Command-line tool"
+    },
+    "summary": {
+      "es": "Script que carga backups de PostgreSQL en un proyecto Django respetando dependencias, con simulación previa y reporte de cambios.",
+      "en": "Script that loads PostgreSQL backups into a Django project respecting dependencies, with a dry run and a change report."
+    },
+    "description": {
+      "es": "Herramienta en Python para migrar datos de un backup de pg_dump (formato COPY) a la base de un proyecto Django usando su ORM. Ordena los modelos según sus llaves foráneas, adapta tablas y columnas renombradas, y evita duplicados al reimportar gracias a un campo identificador. Antes de tocar la base se puede simular la carga o generar el SQL, y cada fila ajustada u omitida queda registrada en un reporte CSV.",
+      "en": "Python tool that migrates data from a pg_dump backup (COPY format) into a Django project's database through its ORM. It orders models by their foreign keys, maps renamed tables and columns, and avoids duplicates on re-import thanks to an identifier field. Before touching the database you can simulate the load or generate the SQL, and every adjusted or skipped row is recorded in a CSV report."
+    },
+    "highlights": [
+      {
+        "es": "Modos --simular, --sql y --aplicar para revisar antes de escribir en la base.",
+        "en": "--simular, --sql and --aplicar modes to review before writing to the database."
+      },
+      {
+        "es": "Orden de carga automático según las dependencias entre modelos.",
+        "en": "Automatic load order based on model dependencies."
+      },
+      {
+        "es": "Reimportaciones idempotentes: lo ya cargado no se duplica.",
+        "en": "Idempotent re-imports: already loaded rows are not duplicated."
+      },
+      {
+        "es": "Reporte CSV con valores únicos duplicados y llaves foráneas inexistentes.",
+        "en": "CSV report of duplicated unique values and missing foreign keys."
+      },
+      {
+        "es": "Incluye un proyecto Django de ejemplo con un backup de prueba.",
+        "en": "Ships with a sample Django project and a test backup."
+      }
+    ],
+    "tags": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "ORM",
+      "CLI"
+    ],
+    "cover": "assets/img/projects/importador-backup.svg",
+    "year": "2026",
+    "status": "open",
+    "links": {
+      "live": "",
+      "repo": "https://github.com/JuanMartinezCG/importador-backup-django"
+    }
+  },
+  {
+    "title": "Genera Documentos",
+    "kind": {
+      "es": "Aplicación de escritorio",
+      "en": "Desktop application"
+    },
+    "summary": {
+      "es": "Aplicación que administra clientes desde Excel y genera documentos Word personalizados a partir de plantillas.",
+      "en": "App that manages clients from Excel and generates personalized Word documents from templates."
+    },
+    "description": {
+      "es": "Aplicación de escritorio en Python (Tkinter) para automatizar la elaboración de documentos. Lee los clientes desde un archivo Excel, permite elegir un cliente y una plantilla Word, y reemplaza marcadores como {{NIT}} o {{REPRESENTANTE_LEGAL}} con sus datos, incluida la fecha actual ({{DIA}}, {{MES}}, {{ANIO}}). Lo que antes era copiar y pegar a mano se resuelve en unos clics.",
+      "en": "Python desktop application (Tkinter) that automates document preparation. It reads clients from an Excel file, lets you pick a client and a Word template, and replaces placeholders such as {{NIT}} or {{REPRESENTANTE_LEGAL}} with their data, including the current date ({{DIA}}, {{MES}}, {{ANIO}}). What used to be manual copy-and-paste takes a few clicks."
+    },
+    "highlights": [
+      {
+        "es": "Interfaz de escritorio con paneles para gestionar clientes y generar documentos.",
+        "en": "Desktop UI with panels to manage clients and generate documents."
+      },
+      {
+        "es": "Lectura de clientes con pandas/openpyxl y reemplazo de marcadores con python-docx, en párrafos y tablas.",
+        "en": "Client data read with pandas/openpyxl and placeholders replaced with python-docx, in paragraphs and tables."
+      },
+      {
+        "es": "Plantillas Word libres: los marcadores son los encabezados del Excel.",
+        "en": "Free-form Word templates: placeholders are the Excel column headers."
+      },
+      {
+        "es": "Los datos reales quedan fuera del repositorio mediante .gitignore.",
+        "en": "Real data stays out of the repository via .gitignore."
+      }
+    ],
+    "tags": [
+      "Python",
+      "Tkinter",
+      "pandas",
+      "python-docx",
+      "openpyxl"
+    ],
+    "cover": "assets/img/projects/genera-documentos.svg",
+    "year": "2025",
+    "status": "open",
+    "links": {
+      "live": "",
+      "repo": "https://github.com/JuanMartinezCG/Genera-Documentos"
+    }
+  }
+]

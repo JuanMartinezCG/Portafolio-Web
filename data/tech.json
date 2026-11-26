@@ -1,0 +1,79 @@
+{
+  "categories": [
+    {
+      "title": { "es": "Backend", "en": "Backend" },
+      "items": [
+        { "name": "C#", "icon": "assets/img/tech/cs.svg" },
+        { "name": ".NET", "icon": "assets/img/tech/dotnet.svg" },
+        { "name": "ASP.NET Core", "icon": "assets/img/tech/dotnet.svg" },
+        { "name": "Python", "icon": "assets/img/tech/python.svg" },
+        { "name": "Django", "icon": "assets/img/tech/django.svg" },
+        { "name": "Django REST Framework", "mono": "DRF" },
+        { "name": "Java", "icon": "assets/img/tech/java.svg" },
+        { "name": "Spring Boot", "icon": "assets/img/tech/spring.svg" }
+      ]
+    },
+    {
+      "title": { "es": "Frontend", "en": "Frontend" },
+      "items": [
+        { "name": "Vue 3", "icon": "assets/img/tech/vue.svg" },
+        { "name": "Vite", "icon": "assets/img/tech/vite.svg" },
+        { "name": "React", "icon": "assets/img/tech/react.svg" },
+        { "name": "JavaScript", "icon": "assets/img/tech/javascript.svg" },
+        { "name": "HTML5", "icon": "assets/img/tech/html.svg" },
+        { "name": "CSS3", "icon": "assets/img/tech/css.svg" }
+      ]
+    },
+    {
+      "title": { "es": "Bases de datos", "en": "Databases" },
+      "items": [
+        { "name": "PostgreSQL", "icon": "assets/img/tech/postgres.svg" },
+        { "name": "SQL Server", "mono": "MS" },
+        { "name": "SQLite", "icon": "assets/img/tech/sqlite.svg" },
+        { "name": "Modelado relacional", "mono": "DB" },
+        { "name": "Django ORM", "icon": "assets/img/tech/django.svg" }
+      ]
+    },
+    {
+      "title": { "es": "APIs e integraciones", "en": "APIs & integrations" },
+      "items": [
+        { "name": "REST", "mono": "API" },
+        { "name": "JWT", "mono": "JWT" },
+        { "name": "Swagger / OpenAPI", "mono": "SW" },
+        { "name": "Microsoft Graph", "mono": "MSG" },
+        { "name": "OneDrive", "mono": "OD" },
+        { "name": "Azure Blob Storage", "mono": "AZ" },
+        { "name": "Postman", "icon": "assets/img/tech/postman.svg" },
+        { "name": "WebSockets", "mono": "WS" }
+      ]
+    },
+    {
+      "title": { "es": "DevOps y herramientas", "en": "DevOps & tools" },
+      "items": [
+        { "name": "Git", "icon": "assets/img/tech/git.svg" },
+        { "name": "GitHub", "icon": "assets/img/tech/github.svg" },
+        { "name": "Bitbucket", "icon": "assets/img/tech/bitbucket.svg" },
+        { "name": "Docker", "icon": "assets/img/tech/docker.svg" },
+        { "name": "Azure", "icon": "assets/img/tech/azure.svg" },
+        { "name": "Azure DevOps", "mono": "AZD" },
+        { "name": "Linux", "icon": "assets/img/tech/linux.svg" },
+        { "name": "VS Code", "icon": "assets/img/tech/vscode.svg" },
+        { "name": "Jira", "mono": "JR" },
+        { "name": "Vercel", "icon": "assets/img/tech/vercel.svg" }
+      ]
+    },
+    {
+      "title": { "es": "Arquitectura y dispositivos", "en": "Architecture & devices" },
+      "items": [
+        { "name": "Clean Architecture", "mono": "CA" },
+        { "name": "CQRS", "mono": "CQ" },
+        { "name": "SOLID", "mono": "SO" },
+        { "name": "Service Layer", "mono": "SL" },
+        { "name": "Repository Pattern", "mono": "RP" },
+        { "name": "Offline-first", "mono": "OF" },
+        { "name": "Raspberry Pi", "icon": "assets/img/tech/raspberrypi.svg" },
+        { "name": "Comunicación serial", "mono": "RS" }
+      ]
+    }
+  ]
+}
