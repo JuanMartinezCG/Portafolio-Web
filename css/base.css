@@ -1,0 +1,397 @@
+/* ============================================================
+   base.css — Tokens, reset, tipografía y utilidades
+   ------------------------------------------------------------
+   FLUJO:
+   1) :root define los tokens del tema oscuro.
+   2) [data-theme="light"] sobrescribe solo los colores.
+   3) Reset y tipografía global.
+   4) Utilidades reutilizables (container, gradiente, reveal, etc.).
+   Para cambiar la identidad visual, edita los tokens de aquí.
+   ============================================================ */
+
+/* ---------- Tokens (tema oscuro, por defecto) ---------- */
+:root {
+  /* Superficies */
+  --bg: #070c18;
+  --surface: #0d1729;
+  --surface-2: #111e34;
+  --surface-3: #16253f;
+  --border: #1e2e4a;
+  --border-strong: #2c4468;
+
+  /* Texto */
+  --text: #e9eef9;
+  --muted: #93a3c2;
+  --faint: #64779a;
+
+  /* Acento */
+  --accent: #4f8cff;
+  --accent-2: #22d3ee;
+  --accent-soft: rgba(79, 140, 255, 0.12);
+  --accent-glow: rgba(79, 140, 255, 0.38);
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+
+  /* Luces de fondo */
+  --glow-1: rgba(79, 140, 255, 0.16);
+  --glow-2: rgba(34, 211, 238, 0.1);
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 18px 46px -22px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 40px 90px -40px rgba(0, 0, 0, 0.8);
+
+  /* Formas */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --container: 1120px;
+
+  /* Tipografía */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+
+  /* Ajusta controles nativos (scrollbars, inputs) al tema oscuro. */
+  color-scheme: dark;
+}
+
+/* Tema claro: theme.js pone data-theme="light" en <html> y solo cambian colores/sombras. */
+:root[data-theme="light"] {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-2: #f2f6fc;
+  --surface-3: #e8eef8;
+  --border: #dfe7f2;
+  --border-strong: #c3d1e6;
+
+  --text: #0c1526;
+  --muted: #56637d;
+  --faint: #7c8aa4;
+
+  --accent: #1d4ed8;
+  --accent-2: #0891b2;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-glow: rgba(29, 78, 216, 0.25);
+
+  --glow-1: rgba(29, 78, 216, 0.1);
+  --glow-2: rgba(8, 145, 178, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(15, 35, 70, 0.06);
+  --shadow-md: 0 20px 44px -26px rgba(15, 35, 70, 0.28);
+  --shadow-lg: 0 40px 90px -40px rgba(15, 35, 70, 0.35);
+
+  color-scheme: light;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+/* scroll-padding-top compensa el encabezado fijo al saltar a un #ancla;
+   scrollbar-gutter reserva el hueco de la barra para que el layout no "salte". */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Con el modal abierto se bloquea el scroll de la página de fondo. */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Medios como bloque: evita el hueco inferior de los elementos inline. */
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Anillo de foco solo para navegación con teclado (no al hacer clic). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Barras de desplazamiento finas y discretas (Firefox y Chrome recientes). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* ---------- Tipografía ---------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+strong {
+  font-weight: 600;
+}
+
+/* ---------- Fondo decorativo ---------- */
+/* Dos halos radiales fijos detrás de todo; sus colores cambian con el tema. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 540px at 8% -8%, var(--glow-1), transparent 65%),
+    radial-gradient(760px 480px at 96% 2%, var(--glow-2), transparent 68%);
+}
+
+/* Lienzo de partículas (js/ui/canvas.js), fijo y sin capturar clics. */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* El contenido se apila por encima del fondo decorativo (z-index 0). */
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Utilidades ---------- */
+/* Ancho máximo centrado con 24px de margen mínimo a cada lado. */
+.container {
+  width: min(100% - 48px, var(--container));
+  margin-inline: auto;
+}
+
+/* Texto con degradado: el fondo se recorta a la forma de las letras. */
+.grad-text {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Oculto a la vista pero legible por lectores de pantalla. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Superficie base para las tarjetas (enfoque, stack, proyectos, etc.). */
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Enlace de accesibilidad: visible solo al enfocar con teclado. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transform: translateY(-180%);
+  transition: transform 0.2s var(--ease);
+}
+
+/* Al recibir foco baja a su posición visible. */
+.skip-link:focus {
+  transform: none;
+}
+
+/* Barra de progreso de lectura (arriba de la página). */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* scroll.js ajusta el ancho (0-100 %) según lo recorrido. */
+.scroll-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+/* Aparición suave al hacer scroll. El observer está en js/ui/reveal.js. */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+  transition-delay: var(--d, 0ms);
+}
+
+/* Estado final: reveal.js añade .is-in cuando el bloque entra en pantalla. */
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fallback sin JavaScript para el aviso de activación. */
+.noscript {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: var(--bg);
+}
+
+.noscript p {
+  max-width: 520px;
+  color: var(--muted);
+}
+
+.noscript a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Animaciones compartidas ---------- */
+/* Pulso del punto verde de disponibilidad (hero). */
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+}
+
+/* Flotación vertical suave (hoy no la usa ningún componente). */
+@keyframes float-chip {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Barra que recorre la pantalla de carga de izquierda a derecha. */
+@keyframes boot-slide {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(320%); }
+}
+
+/* ---------- Accesibilidad de movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Las animaciones y transiciones se vuelven prácticamente instantáneas. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Los bloques .reveal se muestran directamente, sin desplazamiento. */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

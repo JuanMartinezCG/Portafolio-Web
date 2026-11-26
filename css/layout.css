@@ -1,0 +1,318 @@
+/* ============================================================
+   layout.css — Estructura de la página
+   ------------------------------------------------------------
+   FLUJO:
+   1) Cabecera flotante (dock) con navegación y acciones.
+   2) Retícula del hero.
+   3) Ritmo vertical de secciones y cabeceras de sección.
+   4) Pie de página.
+   5) Breakpoints generales.
+   Los estilos de cada componente viven en components.css.
+   ============================================================ */
+
+/* ---------- Cabecera / navegación ---------- */
+/* Encabezado "sticky": se queda pegado a 12px del borde superior al hacer scroll. */
+.site-header {
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+  padding: 0 16px;
+}
+
+/* Píldora translúcida: color-mix da transparencia al token de superficie
+   y backdrop-filter desenfoca lo que pasa por detrás. */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: var(--shadow-md);
+}
+
+/* El menú ocupa el espacio central; min-width: 0 permite que se encoja. */
+.nav__menu {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Si los enlaces no caben, la lista se desplaza en horizontal sin barra visible. */
+.nav__list {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  max-width: 100%;
+  padding: 2px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.nav__list::-webkit-scrollbar {
+  display: none;
+}
+
+.nav__link {
+  display: block;
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav__link:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-3) 55%, transparent);
+}
+
+/* Enlace de la sección visible (lo marca js/ui/scroll.js). */
+.nav__link.is-active {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+/* Botones de tema e idioma, a la derecha y sin encogerse. */
+.nav__actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ---------- Hero ---------- */
+/* El hero ocupa casi toda la pantalla (100svh menos el encabezado) y centra su contenido. */
+.hero {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - 84px);
+  padding: clamp(36px, 6vw, 76px) 0 clamp(56px, 8vw, 100px);
+}
+
+.hero__inner {
+  display: flex;
+  justify-content: center;
+}
+
+.hero__content {
+  width: 100%;
+  max-width: 860px;
+  text-align: center;
+}
+
+/* ---------- Secciones ---------- */
+/* Espaciado vertical fluido de cada sección según el ancho de la ventana. */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(70px, 9vw, 118px) 0;
+}
+
+/* Contacto va justo después de otra sección: menos aire arriba. */
+.section--contact {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
+/* Cabecera común de sección (helpers.js → sectionHead): eyebrow, título y entradilla. */
+.section__head {
+  max-width: 780px;
+  margin-bottom: clamp(30px, 4vw, 52px);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Pequeña línea horizontal delante del texto del eyebrow. */
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+
+.section__title {
+  font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+}
+
+.section__lead {
+  max-width: 660px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+}
+
+/* ---------- Pie de página ---------- */
+/* Pie de página: marca a la izquierda y enlaces/créditos a la derecha. */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 44px 0 56px;
+  background: color-mix(in srgb, var(--surface) 30%, transparent);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer__mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.footer__name {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.footer__role {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.footer__links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+/* Enlaces y botón de correo con el mismo aspecto de texto plano. */
+.footer__links a,
+.footer__links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.footer__links a:hover,
+.footer__links button:hover {
+  color: var(--accent);
+}
+
+/* ---------- Breakpoints generales ---------- */
+/* Tablet: el hero deja de ocupar toda la altura. */
+@media (max-width: 980px) {
+  .hero {
+    min-height: auto;
+    padding-top: 40px;
+  }
+}
+
+/* Móvil/tablet: la navegación pasa a dos filas (acciones arriba, menú debajo)
+   y el encabezado es más alto, por eso aumenta scroll-padding-top. */
+@media (max-width: 900px) {
+  .site-header {
+    top: 8px;
+    padding: 0 10px;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    border-radius: 24px;
+    padding: 8px;
+  }
+
+  .nav__actions {
+    order: 1;
+    margin-left: auto;
+  }
+
+  .nav__menu {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .nav__list {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  html {
+    scroll-padding-top: 156px;
+  }
+}
+
+/* Móvil: enlaces más compactos y pie de página alineado a la izquierda. */
+@media (max-width: 640px) {
+  .nav__link {
+    padding: 8px 11px;
+    font-size: 12.5px;
+  }
+
+  .nav__link.is-active {
+    font-weight: 600;
+  }
+
+  .footer__meta {
+    text-align: left;
+  }
+
+  .footer__links {
+    justify-content: flex-start;
+  }
+}
+
+/* Pantallas pequeñas: márgenes laterales de 16px. */
+@media (max-width: 560px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+
+  .hero {
+    padding-top: 28px;
+  }
+}

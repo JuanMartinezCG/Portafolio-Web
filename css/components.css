@@ -1,0 +1,1565 @@
+/* ============================================================
+   components.css — Componentes visuales
+   ------------------------------------------------------------
+   Índice:
+   01. Pantalla de carga y error
+   02. Botones
+   03. Badges, etiquetas y estados
+   04. Hero
+   05. Sobre mí (enfoque, cómo trabajo, métricas)
+   06. Stack tecnológico
+   07. Proyectos
+   08. Experiencia
+   09. Formación
+   10. Contacto
+   11. Modal
+   12. Toast
+   13. Ajustes responsive
+   ============================================================ */
+
+/* ---------- 01. Pantalla de carga y error ---------- */
+/* Capa de carga a pantalla completa; boot.js le añade .is-hidden al terminar. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--bg);
+  transition: opacity 0.45s var(--ease), visibility 0.45s;
+}
+
+/* visibility (además de opacity) la saca del árbol de accesibilidad tras el fundido. */
+.boot.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.boot__logo {
+  padding-left: 0.18em;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.boot__bar {
+  width: 148px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+/* Segmento que recorre la barra en bucle (keyframes boot-slide en base.css). */
+.boot__bar i {
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  animation: boot-slide 1.2s var(--ease) infinite;
+}
+
+/* Tarjeta de error que se muestra si falla el arranque (boot.js → showBootError). */
+.boot-error {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+/* Necesario porque display: grid anularía el atributo hidden. */
+.boot-error[hidden] {
+  display: none;
+}
+
+.boot-error__card {
+  width: min(580px, 100%);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.boot-error__mark {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.boot-error h2 {
+  margin-top: 14px;
+  font-size: 1.35rem;
+}
+
+.boot-error p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.boot-error code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 0.92em;
+}
+
+.boot-error pre {
+  margin-top: 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+}
+
+/* Mensaje técnico del error, añadido por JS; !important gana a .boot-error p. */
+.boot-error__alt {
+  margin-top: 18px !important;
+  color: var(--faint) !important;
+  font-size: 12px !important;
+}
+
+/* ---------- 02. Botones ---------- */
+/* Botón base: hover con leve elevación; las variantes solo cambian colores/tamaño. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    transform 0.2s var(--ease),
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn svg {
+  flex: none;
+}
+
+/* Botón principal con degradado y halo del color de acento. */
+.btn--primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #5b9bff 0%, #2f6bf0 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -12px var(--accent-glow);
+}
+
+.btn--primary:hover {
+  border-color: transparent;
+  box-shadow: 0 18px 34px -14px var(--accent-glow);
+}
+
+.btn--ghost {
+  background: transparent;
+}
+
+.btn--sm {
+  min-height: 34px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+
+/* Botón cuadrado solo-icono (redes, tema, correo). */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s var(--ease);
+}
+
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Botón de idioma: muestra "EN"/"ES" en tipografía mono. */
+.lang-btn {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 03. Badges, etiquetas y estados ---------- */
+/* Píldora informativa (p. ej. disponibilidad en el hero). */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse-dot 2.4s ease-out infinite;
+}
+
+/* Etiquetas tipo chip (tecnologías en tarjetas). */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.tag--accent {
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Estado de un proyecto (privado, en producción, entregado, abierto). */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status--private {
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--muted);
+}
+
+.status--live {
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+}
+
+.status--delivered {
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: rgba(59, 130, 246, 0.12);
+  color: #93c5fd;
+}
+
+.status--open {
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  background: rgba(167, 139, 250, 0.12);
+  color: #c4b5fd;
+}
+
+/* Los badges sobre portadas oscuras mantienen contraste en ambos temas. */
+.project__cover .status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(5, 10, 20, 0.72);
+  color: #dbe7ff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.project__cover .status--live {
+  color: #6ee7b7;
+}
+
+.project__cover .status--delivered {
+  color: #93c5fd;
+}
+
+.project__cover .status--open {
+  color: #c4b5fd;
+}
+
+/* ---------- 04. Hero ---------- */
+.hero__badge {
+  margin-bottom: 22px;
+}
+
+.hero__greeting {
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero__title {
+  font-size: clamp(2.55rem, 5.6vw, 4.35rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+
+/* Nombre y apellidos en líneas separadas. */
+.hero__title span {
+  display: block;
+}
+
+.hero__role {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: clamp(0.98rem, 1.4vw, 1.08rem);
+  font-weight: 600;
+}
+
+.hero__role .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.hero__role .muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.hero__desc {
+  max-width: 680px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.08rem);
+}
+
+/* Fila de acciones del hero; con flex-wrap baja de línea en pantallas estrechas. */
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.hero__socials {
+  display: flex;
+  gap: 8px;
+  margin-left: 4px;
+}
+
+.hero__socials .icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+/* ---------- 05. Sobre mí ---------- */
+/* Dos columnas: texto a la izquierda y tarjetas de especialidad a la derecha.
+   minmax(0, …) evita que un contenido largo desborde la columna.
+   align-items: center centra verticalmente el texto respecto a las tarjetas
+   (la columna de tarjetas es más alta que la de texto). */
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.about__text p {
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.2vw, 1.05rem);
+}
+
+.about__text p + p {
+  margin-top: 16px;
+}
+
+.focus-list {
+  display: grid;
+  gap: 12px;
+}
+
+/* Tarjeta de especialidad: icono + título + texto. */
+.focus-card {
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  transition:
+    border-color 0.25s,
+    transform 0.25s var(--ease);
+}
+
+.focus-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.focus-card__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.focus-card h3 {
+  font-size: 15px;
+}
+
+.focus-card p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Métricas */
+/* Truco de separadores: las celdas tienen fondo de superficie y gap de 1px,
+   así el fondo del contenedor (color de borde) se ve como líneas divisorias. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(36px, 5vw, 56px);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--border);
+}
+
+.stat {
+  padding: 24px;
+  background: var(--surface);
+}
+
+/* Cifra con texto en degradado (misma técnica que .grad-text). */
+.stat__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat__label {
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.stat__detail {
+  margin-top: 2px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+/* Logros */
+.achievements {
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+.achievements__title {
+  margin-bottom: 18px;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+}
+
+.achievements__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.achievement-card {
+  padding: 22px;
+}
+
+.achievement-card__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.achievement-card__head .focus-card__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.achievement-card h4 {
+  font-size: 15px;
+}
+
+.achievement-card__list {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.achievement-card__list li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* Viñeta personalizada: punto del color de acento en lugar del marcador nativo. */
+.achievement-card__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------- 06. Stack ---------- */
+/* Una tarjeta por categoría, en dos columnas. */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tech-card {
+  padding: 22px;
+}
+
+.tech-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tech-card__head h3 {
+  font-size: 14.5px;
+}
+
+.tech-card__num {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+
+/* Chips de tecnología que se reparten en varias filas. */
+.tech-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+}
+
+.tech-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s var(--ease);
+}
+
+.tech-item:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-3);
+  transform: translateY(-1px);
+}
+
+/* Fondo claro fijo para que los logos de color se vean bien en ambos temas. */
+.tech-item__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(10, 20, 40, 0.08);
+  border-radius: 7px;
+  background: #f4f7fd;
+}
+
+.tech-item__svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* Monograma dentro del recuadro de icono: sin borde ni fondo propios. */
+.tech-item__icon .tech-item__mono {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: transparent;
+  font-size: 8px;
+}
+
+/* Monograma de respaldo cuando una tecnología no tiene SVG (ver tech.js). */
+.tech-item__mono {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: linear-gradient(135deg, var(--accent-soft), transparent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 07. Proyectos ---------- */
+/* Retícula de tarjetas de proyecto: tres columnas en escritorio. */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    border-color 0.3s,
+    transform 0.3s var(--ease),
+    box-shadow 0.3s;
+}
+
+.project:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* La portada es un botón (abre el detalle) sin el aspecto de botón. */
+.project__cover-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+/* Portada con proporción fija 16:10 para que todas las tarjetas igualen su altura. */
+.project__cover {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #081020;
+}
+
+.project__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.project:hover .project__cover img {
+  transform: scale(1.035);
+}
+
+/* Degradado inferior que oscurece la imagen y da contraste a los badges. */
+.project__cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 8, 18, 0) 55%, rgba(4, 8, 18, 0.45) 100%);
+  pointer-events: none;
+}
+
+.project__year {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(5, 10, 20, 0.72);
+  color: #c7d6f2;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* flex: 1 estira el cuerpo para que las acciones queden alineadas abajo. */
+.project__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.project__kind {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.project h3 {
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+/* Resumen recortado a 3 líneas con puntos suspensivos (line-clamp). */
+.project__summary {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* margin-top: auto empuja los botones al pie de la tarjeta. */
+.project__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.project__actions .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Enlace final "ver más" con borde discontinuo. */
+.projects__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.projects__more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.projects__more a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- 08. Experiencia ---------- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  list-style: none;
+}
+
+/* Línea vertical de la línea de tiempo, que se desvanece hacia abajo. */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 28px;
+  bottom: 28px;
+  left: 7px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--border-strong), var(--border), transparent);
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: 40px;
+}
+
+/* Punto de cada empleo sobre la línea; su fondo tapa la línea por detrás. */
+.timeline__dot {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+/* Empleo actual: punto relleno con halo del color de acento. */
+.timeline__item--current .timeline__dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.job {
+  padding: 26px;
+}
+
+/* Cabecera del empleo: cargo/empresa a la izquierda y periodo/lugar a la derecha. */
+.job__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.job__role {
+  font-size: 18px;
+}
+
+.job__company {
+  margin-top: 4px;
+  color: var(--accent);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.job__meta {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.job__period {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.job__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+.job__summary {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.job__bullets {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 13.8px;
+}
+
+/* Solo se colorea la viñeta nativa, no el texto. */
+.job__bullets li::marker {
+  color: var(--accent);
+}
+
+.job__tags {
+  margin-top: 18px;
+}
+
+/* ---------- 09. Formación ---------- */
+/* align-items: start evita que las tarjetas cortas se estiren a la altura de su vecina. */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.edu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+}
+
+.edu__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Sello con las iniciales de la institución. */
+.edu__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.edu__institution {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.edu h3 {
+  margin-top: 4px;
+  font-size: 17px;
+}
+
+.edu__period {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.edu__desc {
+  color: var(--muted);
+  font-size: 13.8px;
+}
+
+/* ---------- 10. Contacto ---------- */
+/* Bloque de contacto destacado: halo radial en la esquina superior derecha. */
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(30px, 6vw, 64px);
+  border: 1px solid var(--border-strong);
+  border-radius: 28px;
+  background:
+    radial-gradient(700px 360px at 100% 0%, var(--accent-soft), transparent 70%),
+    color-mix(in srgb, var(--surface) 92%, transparent);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Círculo difuminado decorativo en la esquina inferior derecha. */
+.contact::after {
+  content: "";
+  position: absolute;
+  right: -120px;
+  bottom: -170px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow), transparent 65%);
+  filter: blur(24px);
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+/* z-index 1 deja el contenido por encima del halo; dos columnas: texto y formulario. */
+.contact__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: start;
+  gap: clamp(28px, 5vw, 64px);
+}
+
+.contact__intro {
+  min-width: 0;
+}
+
+.contact h2 {
+  margin-top: 8px;
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+}
+
+.contact__text {
+  max-width: 640px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.3vw, 1.06rem);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+/* Botón de WhatsApp: icono con el verde de la marca. */
+.btn--whatsapp svg {
+  color: #25d366;
+}
+
+.btn--whatsapp:hover {
+  border-color: #25d366;
+}
+
+/* Formulario de contacto (lo genera contact.js). */
+.contact-form {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+}
+
+.contact-form__title {
+  font-size: 18px;
+}
+
+.contact-form__field {
+  display: grid;
+  gap: 6px;
+}
+
+.contact-form label {
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.contact-form__input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+/* Foco propio (borde + halo) en lugar del outline genérico. */
+.contact-form__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.contact-form__input::placeholder {
+  color: var(--faint);
+}
+
+.contact-form__textarea {
+  min-height: 132px;
+  max-height: 360px;
+  resize: vertical;
+}
+
+/* Honeypot anti-spam: campo fuera de pantalla que solo rellenan los bots. */
+.contact-form__hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-form__submit {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Mientras se envía, el botón queda deshabilitado con cursor de espera. */
+.contact-form__submit:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.contact-form__note,
+.contact-form__privacy {
+  color: var(--faint);
+  font-size: 11.5px;
+}
+
+.contact-form__privacy {
+  margin-top: -8px;
+}
+
+/* Mensaje de resultado del envío; oculto mientras está vacío. */
+.contact-form__status {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.contact-form__status:empty {
+  display: none;
+}
+
+.contact-form__status.is-success {
+  color: var(--success);
+}
+
+.contact-form__status.is-error {
+  color: var(--danger);
+}
+
+/* ---------- 11. Modal ---------- */
+/* Capa del modal: oculta por defecto; .is-open (modal.js) la muestra con fundido. */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.28s var(--ease),
+    visibility 0.28s;
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Fondo oscuro desenfocado; tiene [data-close] y al pulsarlo cierra el modal. */
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 7, 16, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Caja del diálogo: altura máxima y entrada con leve desplazamiento + escala. */
+.modal__dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100%);
+  max-height: min(88vh, 940px);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.3s var(--ease);
+}
+
+.modal.is-open .modal__dialog {
+  transform: none;
+}
+
+.modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal__title {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.modal__close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.modal__close:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+/* Solo el cuerpo hace scroll; la cabecera con la X queda fija. */
+.modal__body {
+  padding: 22px;
+  overflow-y: auto;
+}
+
+/* Contenido del detalle de proyecto (portada, tipo, metadatos, secciones). */
+.modal__cover {
+  width: 100%;
+  margin-bottom: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.modal__kind {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Fila del modal: badges (estado, año) a la izquierda y botones a la derecha.
+   space-between los separa; en móvil flex-wrap baja los botones a otra línea. */
+.modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin: 12px 0 16px;
+}
+
+.modal__badges,
+.modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal__desc {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.modal__section {
+  margin-top: 22px;
+}
+
+.modal__section h3 {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.modal__highlights {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.modal__highlights li {
+  display: flex;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.modal__highlights svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--success);
+}
+
+/* Visor del CV en PDF (cv-modal.js). */
+.cv-frame {
+  width: 100%;
+  height: min(62vh, 600px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cv-note {
+  margin-top: 10px;
+  color: var(--faint);
+  font-size: 12px;
+}
+
+/* ---------- 12. Toast ---------- */
+/* Aviso flotante centrado abajo; respeta la zona segura de móviles con muesca.
+   translate(-50%) lo centra y los 16px extra crean la entrada desde abajo. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 120;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font-size: 13px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s var(--ease);
+}
+
+/* toast.js añade .is-visible durante 2.4 s. */
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 13. Ajustes responsive ---------- */
+/* Proyectos: de 3 a 2 columnas. */
+@media (max-width: 1100px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Sobre mí y contacto pasan a una columna. */
+@media (max-width: 980px) {
+  .about__grid,
+  .contact__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Métricas en 2×2. */
+@media (max-width: 980px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Stack, logros y formación en una columna. */
+@media (max-width: 820px) {
+  .tech-grid,
+  .achievements__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Métricas y proyectos en una columna. */
+@media (max-width: 760px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Móvil: hero apilado, cabecera de empleo en vertical, línea de tiempo
+   más compacta y modal con menos márgenes. */
+@media (max-width: 640px) {
+  .hero__cta {
+    margin-top: 26px;
+  }
+
+  .hero__cta .btn {
+    flex: 0 1 auto;
+  }
+
+  .hero__role {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .hero__role .dot {
+    display: none;
+  }
+
+  .job__head {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .job__meta {
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .timeline__item {
+    padding-left: 30px;
+  }
+
+  .timeline__dot {
+    top: 24px;
+    width: 13px;
+    height: 13px;
+  }
+
+  .timeline::before {
+    left: 6px;
+  }
+
+  .job {
+    padding: 20px;
+  }
+
+  .contact {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .contact-form {
+    padding: 18px;
+  }
+
+  .contact__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .modal {
+    padding: 10px;
+  }
+
+  .modal__dialog {
+    max-height: 92vh;
+  }
+
+  .modal__body {
+    padding: 18px;
+  }
+
+  .cv-frame {
+    height: 52vh;
+  }
+}
+
+/* Ajustes de tinta para el tema claro */
+/* Los colores claros de los estados no contrastan sobre fondo blanco: se oscurecen. */
+:root[data-theme="light"] .status--live {
+  color: #047857;
+}
+
+:root[data-theme="light"] .status--delivered {
+  color: #1d4ed8;
+}
+
+:root[data-theme="light"] .status--open {
+  color: #6d28d9;
+}
+
+/* Degradado del botón principal más oscuro para mantener contraste en tema claro. */
+:root[data-theme="light"] .btn--primary {
+  background: linear-gradient(135deg, #2f6bf0 0%, #1d4ed8 100%);
+}
