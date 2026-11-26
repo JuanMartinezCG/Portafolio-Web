@@ -91,6 +91,57 @@
     }
   },
   {
+    "title": "Importador de backups para Django",
+    "kind": {
+      "es": "Herramienta de línea de comandos",
+      "en": "Command-line tool"
+    },
+    "summary": {
+      "es": "Script que carga backups de PostgreSQL en un proyecto Django respetando dependencias, con simulación previa y reporte de cambios.",
+      "en": "Script that loads PostgreSQL backups into a Django project respecting dependencies, with a dry run and a change report."
+    },
+    "description": {
+      "es": "Herramienta en Python para migrar datos de un backup de pg_dump (formato COPY) a la base de un proyecto Django usando su ORM. Ordena los modelos según sus llaves foráneas, adapta tablas y columnas renombradas, y evita duplicados al reimportar gracias a un campo identificador. Antes de tocar la base se puede simular la carga o generar el SQL, y cada fila ajustada u omitida queda registrada en un reporte CSV.",
+      "en": "Python tool that migrates data from a pg_dump backup (COPY format) into a Django project's database through its ORM. It orders models by their foreign keys, maps renamed tables and columns, and avoids duplicates on re-import thanks to an identifier field. Before touching the database you can simulate the load or generate the SQL, and every adjusted or skipped row is recorded in a CSV report."
+    },
+    "highlights": [
+      {
+        "es": "Modos --simular, --sql y --aplicar para revisar antes de escribir en la base.",
+        "en": "--simular, --sql and --aplicar modes to review before writing to the database."
+      },
+      {
+        "es": "Orden de carga automático según las dependencias entre modelos.",
+        "en": "Automatic load order based on model dependencies."
+      },
+      {
+        "es": "Reimportaciones idempotentes: lo ya cargado no se duplica.",
+        "en": "Idempotent re-imports: already loaded rows are not duplicated."
+      },
+      {
+        "es": "Reporte CSV con valores únicos duplicados y llaves foráneas inexistentes.",
+        "en": "CSV report of duplicated unique values and missing foreign keys."
+      },
+      {
+        "es": "Incluye un proyecto Django de ejemplo con un backup de prueba.",
+        "en": "Ships with a sample Django project and a test backup."
+      }
+    ],
+    "tags": [
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "ORM",
+      "CLI"
+    ],
+    "cover": "assets/img/projects/importador-backup.svg",
+    "year": "2026",
+    "status": "open",
+    "links": {
+      "live": "",
+      "repo": "https://github.com/JuanMartinezCG/importador-backup-django"
+    }
+  },
+  {
     "title": {
       "es": "Sistema de acreditación ABET",
       "en": "ABET accreditation system"
@@ -227,57 +278,6 @@
     "links": {
       "live": "https://juanmartinezcg.github.io/CF-Logistic-SAS--2/",
       "repo": "https://github.com/JuanMartinezCG/CF-Logistic-SAS--2"
-    }
-  },
-  {
-    "title": "Importador de backups para Django",
-    "kind": {
-      "es": "Herramienta de línea de comandos",
-      "en": "Command-line tool"
-    },
-    "summary": {
-      "es": "Script que carga backups de PostgreSQL en un proyecto Django respetando dependencias, con simulación previa y reporte de cambios.",
-      "en": "Script that loads PostgreSQL backups into a Django project respecting dependencies, with a dry run and a change report."
-    },
-    "description": {
-      "es": "Herramienta en Python para migrar datos de un backup de pg_dump (formato COPY) a la base de un proyecto Django usando su ORM. Ordena los modelos según sus llaves foráneas, adapta tablas y columnas renombradas, y evita duplicados al reimportar gracias a un campo identificador. Antes de tocar la base se puede simular la carga o generar el SQL, y cada fila ajustada u omitida queda registrada en un reporte CSV.",
-      "en": "Python tool that migrates data from a pg_dump backup (COPY format) into a Django project's database through its ORM. It orders models by their foreign keys, maps renamed tables and columns, and avoids duplicates on re-import thanks to an identifier field. Before touching the database you can simulate the load or generate the SQL, and every adjusted or skipped row is recorded in a CSV report."
-    },
-    "highlights": [
-      {
-        "es": "Modos --simular, --sql y --aplicar para revisar antes de escribir en la base.",
-        "en": "--simular, --sql and --aplicar modes to review before writing to the database."
-      },
-      {
-        "es": "Orden de carga automático según las dependencias entre modelos.",
-        "en": "Automatic load order based on model dependencies."
-      },
-      {
-        "es": "Reimportaciones idempotentes: lo ya cargado no se duplica.",
-        "en": "Idempotent re-imports: already loaded rows are not duplicated."
-      },
-      {
-        "es": "Reporte CSV con valores únicos duplicados y llaves foráneas inexistentes.",
-        "en": "CSV report of duplicated unique values and missing foreign keys."
-      },
-      {
-        "es": "Incluye un proyecto Django de ejemplo con un backup de prueba.",
-        "en": "Ships with a sample Django project and a test backup."
-      }
-    ],
-    "tags": [
-      "Python",
-      "Django",
-      "PostgreSQL",
-      "ORM",
-      "CLI"
-    ],
-    "cover": "assets/img/projects/importador-backup.svg",
-    "year": "2026",
-    "status": "open",
-    "links": {
-      "live": "",
-      "repo": "https://github.com/JuanMartinezCG/importador-backup-django"
     }
   },
   {
