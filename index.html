@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ============================================================
+       FLUJO GENERAL DEL SITIO
+       1. Este HTML solo define el "esqueleto" y los puntos de montaje.
+       2. js/main.js carga data/*.json (todo el contenido editable).
+       3. Los componentes de js/components/*.js pintan cada sección.
+       4. El tema y el idioma se aplican antes del render para evitar
+          parpadeos; luego se guardan en localStorage.
+       ============================================================ -->
+
+  <title>Juan Camilo Martínez González · Portafolio</title>
+  <meta name="description" content="Ingeniero de Sistemas y desarrollador de software full stack en Santa Marta, Colombia. Aplicaciones web, APIs, bases de datos e interfaces modernas.">
+  <meta name="author" content="Juan Camilo Martínez González">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#070c18">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Identidad visual -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/avatar.jpg">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Tipografías: Sora para títulos, Inter para texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vista previa al compartir el enlace.
+       IMPORTANTE: cuando el sitio tenga dominio propio, cambia og:image
+       por una URL absoluta (https://tu-dominio.com/assets/img/og-cover.jpg). -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Juan Camilo Martínez González">
+  <meta property="og:title" content="Juan Camilo Martínez González · Portafolio">
+  <meta property="og:description" content="Ingeniero de Sistemas y desarrollador de software full stack. Aplicaciones web, APIs, bases de datos e interfaces modernas.">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Juan Camilo Martínez — Ingeniero de Sistemas y desarrollador de software">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Juan Camilo Martínez González · Portafolio">
+  <meta name="twitter:description" content="Ingeniero de Sistemas y desarrollador de software full stack. Aplicaciones web, APIs e interfaces modernas.">
+  <meta name="twitter:image" content="assets/img/og-cover.jpg">
+
+  <!-- Datos estructurados para buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Juan Camilo Martínez González",
+    "jobTitle": "Ingeniero de Sistemas · Full Stack Developer",
+    "email": "mailto:juan.martinez.dev@outlook.com",
+    "image": "assets/img/avatar.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Santa Marta",
+      "addressCountry": "CO"
+    },
+    "sameAs": [
+      "https://github.com/JuanMartinezCG",
+      "https://www.linkedin.com/in/juan-camilo-/"
+    ],
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universidad del Magdalena"
+    },
+    "knowsLanguage": ["es", "en"],
+    "knowsAbout": [
+      "Full-stack development",
+      "Frontend development",
+      "Backend development",
+      "Python",
+      "Django",
+      "C#",
+      "ASP.NET Core",
+      "Vue.js",
+      "PostgreSQL",
+      "REST APIs",
+      "Legacy system modernization",
+      "Offline-first synchronization"
+    ]
+  }
+  </script>
+
+  <!-- FLUJO: tema e idioma guardados se aplican ANTES de pintar. -->
+  <script>
+    (function () {
+      try {
+        var root = document.documentElement;
+        var theme = localStorage.getItem('jcm-theme');
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        root.dataset.theme = theme;
+        var lang = localStorage.getItem('jcm-lang');
+        root.lang = lang === 'en' ? 'en' : 'es';
+      } catch (error) {
+        /* Si localStorage está bloqueado, se usan los valores por defecto. */
+      }
+    })();
+  </script>
+
+  <!-- Estilos en orden: tokens y base → estructura → componentes. -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- Elementos fijos: enlace de salto (accesibilidad), barra de progreso
+       (js/ui/scroll.js) y fondo de partículas (js/ui/canvas.js). -->
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Pantalla de carga: se oculta cuando el contenido está renderizado. -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__logo">JCM</div>
+    <div class="boot__bar"><i></i></div>
+  </div>
+
+  <!-- Se muestra si los módulos o los datos no se pueden cargar. -->
+  <div class="boot-error" id="boot-error" hidden>
+    <div class="boot-error__card" role="alert">
+      <span class="boot-error__mark">JCM</span>
+      <h2>No se pudo cargar el portafolio</h2>
+      <p>Si abriste <code>index.html</code> directamente, el navegador bloquea la carga de módulos y datos.</p>
+      <p>Inicia el servidor local y abre <code>http://localhost:5173</code>:</p>
+      <pre><code>npm run dev</code></pre>
+      <p class="boot-error__alt">If you opened <code>index.html</code> directly, start the local server with <code>npm run dev</code>.</p>
+    </div>
+  </div>
+
+  <!-- Respaldo mínimo con datos de contacto si JavaScript está desactivado. -->
+  <noscript>
+    <div class="noscript">
+      <h2>Juan Camilo Martínez González</h2>
+      <p>Ingeniero de Sistemas · Software Engineer · Full Stack</p>
+      <p>Este portafolio necesita JavaScript para renderizar el contenido. Puedes escribirme a <a href="mailto:juan.martinez.dev@outlook.com">juan.martinez.dev@outlook.com</a> o visitar <a href="https://github.com/JuanMartinezCG">GitHub</a>.</p>
+    </div>
+  </noscript>
+
+  <!-- ===================== ENCABEZADO / NAVEGACIÓN ===================== -->
+  <header class="site-header">
+    <div class="nav">
+      <nav class="nav__menu" aria-label="Navegación principal" id="main-nav">
+        <ul class="nav__list" id="nav-list"></ul>
+      </nav>
+
+      <div class="nav__actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar tema"></button>
+        <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Cambiar idioma">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== CONTENIDO (se pinta desde JS) ===================== -->
+  <!-- Cada <section> vacía es un punto de montaje: su id coincide con los
+       enlaces del menú (ui.json → nav) y aria-labelledby con el id del título
+       que pinta su componente. -->
+  <main id="main">
+    <section class="hero" id="inicio" aria-labelledby="hero-title"></section>
+    <section class="section" id="stack" aria-labelledby="stack-title"></section>
+    <section class="section" id="proyectos" aria-labelledby="projects-title"></section>
+    <section class="section" id="experiencia" aria-labelledby="experience-title"></section>
+    <section class="section" id="formacion" aria-labelledby="education-title"></section>
+    <section class="section section--contact" id="contacto" aria-labelledby="contact-title"></section>
+    <section class="section" id="sobre-mi" aria-labelledby="about-title"></section>
+  </main>
+
+  <!-- Pie de página: lo pinta js/components/footer.js. -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- ===================== MODAL GENÉRICO (CV y proyectos) ===================== -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <h2 class="modal__title" id="modal-title"></h2>
+        <button class="modal__close" type="button" data-close aria-label="Cerrar">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Aviso breve (js/ui/toast.js); aria-live lo anuncia a lectores de pantalla. -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- FLUJO: el punto de entrada carga datos y renderiza las secciones. -->
+  <script type="module" src="js/main.js"></script>
+  <script>
+    /* Red de seguridad: si un navegador bloquea los módulos (file://),
+       mostramos instrucciones claras en lugar de una página vacía. */
+    window.setTimeout(function () {
+      if (!window.__PORTFOLIO_READY__) {
+        var boot = document.getElementById('boot');
+        var error = document.getElementById('boot-error');
+        if (boot) boot.classList.add('is-hidden');
+        if (error) error.hidden = false;
+      }
+    }, 4000);
+  </script>
+</body>
+</html>
